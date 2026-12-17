@@ -66,18 +66,17 @@
 
 ### 확인한 결과
 
-프로젝트 이름 `skill-test-0001`로 호출해서 확인했습니다.
+#### 새 대화에서 한마디로 호출 (재사용 확인)
 
-- 프로젝트 이름을 먼저 묻고, 폴더 경로와 저장소 이름·공개 범위를 보여 준 뒤 "예"를 받고 실행했습니다.
-- `Day9/skill-test-0001/` 폴더가 만들어졌고 `git init -b main`이 실행되었습니다.
-- GitHub에 같은 이름의 public 저장소가 만들어졌고 `origin`으로 연결되었습니다.
+적용 대상 폴더에 스킬(`.claude/skills/new-project-setup/`)만 복사하고 새 대화를 열고, 스킬 이름 없이 **"새 프로젝트 만들어줘"** 한마디만 입력했습니다.
 
-```
-origin  https://github.com/dykimgit/skill-test-0001.git (fetch)
-origin  https://github.com/dykimgit/skill-test-0001.git (push)
-```
-
-- `README.md`와 `.gitignore`가 생성되었고, `git status`에는 두 파일이 untracked(`??`)로만 보였습니다. 커밋과 push는 하지 않았습니다.
+| 순서 | 입력 | 결과 |
+|---|---|---|
+| 1 | "새 프로젝트 만들어줘" | `new-project-setup` 스킬이 자동으로 발동 |
+| 2 | (스킬 1단계) | "어떤 이름으로 만들까요?"라고 프로젝트 이름을 먼저 물음 |
+| 3 | `skill-test` | 폴더 경로, `git init -b main`, public 저장소, 생성 파일, commit·push 안 함을 보여 주고 "예"를 요청 |
+| 4 | `예` | 폴더 생성, git init, `gh repo create`, `README.md`·`.gitignore` 생성 |
+| 5 | (스킬 7단계) | 폴더 경로, `git remote -v`, 저장소 URL(`https://github.com/dykimgit/skill-test`), 생성 파일 보고. commit·push는 하지 않음 |
 
 ## 라이선스와 개인정보
 
